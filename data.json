@@ -1,0 +1,94 @@
+{
+  "topBanner": {
+    "phone": "0267-8403865",
+    "email": "contact@buanasejahterasentosa.co.id"
+  },
+  "hero": {
+    "tagline": "OUTSOURCING SERVICE PROVIDER",
+    "title": "PT. BUANA SEJAHTERA SENTOSA",
+    "description": "Perusahaan penyedia dan pengelola tenaga alih daya (outsourcing) terpercaya dengan beberapa kantor cabang di Indonesia yang siap menjadi mitra strategis untuk segala sektor industri bisnis di seluruh wilayah Indonesia.",
+    "buttonText": "Hubungi Kami",
+    "youtubeUrl": "https://www.youtube.com/watch?v=9vjMJYGIhxI",
+    "imageUrl": "/assets/image/1783265394361_hero-worker.png"
+  },
+  "about": {
+    "tagline": "TENTANG KAMI",
+    "title": "Dedikasi dan Komitmen yang Tinggi untuk Maju Bersama",
+    "description": "PT. Buana Sejahtera Sentosa merupakan perusahaan penyedia dan pengelola tenaga alih daya (outsourcing) yang berdedikasi tinggi sejak tahun 2014. Kami telah tersertifikasi ISO 9001:2015, 14001:2015, dan 45001:2018 untuk menjamin standar manajemen mutu, lingkungan, serta keselamatan kerja. Dengan didukung sistem pelatihan (training center) terintegrasi serta pengawasan berbasis digital, kami siap menyediakan SDM yang profesional, terampil, dan siap pakai untuk mendukung kemajuan bisnis Anda.<div>Saat ini, kami mengelola lebih dari 1.000 karyawan yang tersebar di berbagai perusahaan mitra, terutama di kawasan industri Karawang (KIIC, Surya Cipta, KIM, dll). Kami berkomitmen membangun hubungan jangka panjang yang didasari rasa saling percaya dan profesionalisme tinggi.</div>",
+    "buttonText": "Pelajari Selengkapnya",
+    "features": [
+      "Memberikan Pelayanan Kepada Mitra Usaha / Client secara profesional sesuai dengan standar yang dibutuhkan",
+      "Menyediakan SDM berkualitas tinggi yang kompetitif",
+      "Menumbuhkan dan menjaga kepercayaan dengan Mitra Usaha sebagai dedikasi dan prinsip yang menjadi prioritas"
+    ],
+    "image1": "/assets/image/1783265352159_1783230661700_hero.png",
+    "image2": "/assets/image/1783265356618_1783219784193_Screenshot_2026-07-05_094831.png",
+    "image3": "/assets/image/1783265360833_1783219788902_Screenshot_2026-07-05_094914.png"
+  },
+  "services": {
+    "title": "Layanan Kami",
+    "list": [
+      {
+        "icon": "⚙️",
+        "title": "Operator Produksi",
+        "description": "Penyediaan operator produksi yang terampil, disiplin, dan terlatih untuk menunjang efisiensi proses manufaktur."
+      },
+      {
+        "icon": "🛡️",
+        "title": "Jasa Pengamanan (Security)",
+        "description": "Layanan pengamanan profesional (SATPAM) tersertifikasi Mabes Polri untuk perlindungan optimal aset Anda."
+      },
+      {
+        "icon": "📦",
+        "title": "Staff Gudang & Logistik",
+        "description": "Tenaga kerja pergudangan berpengalaman untuk kelancaran administrasi, penyimpanan, dan arus logistik."
+      },
+      {
+        "icon": "🧹",
+        "title": "Cleaning Service & OB",
+        "description": "Tenaga kebersihan dan office boy profesional untuk merawat kebersihan dan kenyamanan lingkungan kerja."
+      },
+      {
+        "icon": "🚚",
+        "title": "Loading & Unloading (TKBM)",
+        "description": "Tenaga kerja bongkar muat cepat, tangguh, dan terlatih untuk efisiensi penanganan muatan logistik."
+      },
+      {
+        "icon": "🚜",
+        "title": "Operator Forklift",
+        "description": "Operator alat berat bersertifikasi SIO yang handal untuk menjamin keselamatan kerja di gudang."
+      },
+      {
+        "icon": "🚗",
+        "title": "Sopir Profesional (Driver)",
+        "description": "Penyedia driver berpengalaman dengan lisensi resmi dan paham rute untuk mobilitas perusahaan Anda."
+      },
+      {
+        "icon": "💼",
+        "title": "Sales Promotion (SPG/SPB)",
+        "description": "Tenaga promosi aktif, komunikatif, dan terlatih untuk meningkatkan branding dan penjualan produk."
+      }
+    ]
+  },
+  "cta": {
+    "tagline": "HUBUNGI KAMI",
+    "title": "Hubungi Kami Untuk Konsultasi Profesional Gratis",
+    "buttonText": "Hubungi Sekarang"
+  },
+  "footer": {
+    "description": "PT. Buana Sejahtera Sentosa berkomitmen mengembangkan keahlian dan profesionalisme SDM melalui pelatihan berjenjang demi peningkatan mutu tenaga kerja.",
+    "address": "Perum Bumi Karawang Baru Blok A2-4, Telukjambe, Telukjambe Timur, Karawang 41361",
+    "email": "contact@buanasejahterasentosa.co.id",
+    "phone": "0267-8403865",
+    "workingHours": "Senin - Jumat, 08:00 - 17:00 WIB"
+  },
+  "profile": {
+    "avatar": "/assets/image/1783265123259_WhatsApp_Image_2026-07-03_at_09.19.57.jpeg",
+    "name": "Agung",
+    "role": "Admin"
+  },
+  "site": {
+    "name": "PT. BSS Indonesia",
+    "logo": "/assets/image/1783265422166_bss-logo.png"
+  }
+}
