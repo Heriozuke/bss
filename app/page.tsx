@@ -173,8 +173,8 @@ export default function Home() {
             <a href="#about" className="text-foreground hover:text-primary transition">
               About Us
             </a>
-            <a href="#pages" className="text-foreground hover:text-primary transition">
-              Pages
+            <a href="/company-profile.html" className="text-foreground hover:text-primary transition">
+              Company Profile
             </a>
             <a href="#services" className="text-foreground hover:text-primary transition">
               Services
@@ -215,8 +215,8 @@ export default function Home() {
               <a href="#about" className="text-foreground hover:text-primary">
                 About Us
               </a>
-              <a href="#pages" className="text-foreground hover:text-primary">
-                Pages
+              <a href="/company-profile.html" className="text-foreground hover:text-primary">
+                Company Profile
               </a>
               <a href="#services" className="text-foreground hover:text-primary">
                 Services
@@ -335,10 +335,10 @@ export default function Home() {
                 ))}
               </div>
 
-              <button className="bg-slate-600 hover:bg-slate-700 text-white px-8 py-3 font-medium transition flex items-center gap-2">
+              <a href="/company-profile.html" className="inline-flex bg-slate-600 hover:bg-slate-700 text-white px-8 py-3 font-medium transition items-center gap-2 decoration-transparent">
                 {content.about.buttonText}
                 <span>→</span>
-              </button>
+              </a>
             </div>
           </div>
         </div>
