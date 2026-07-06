@@ -690,7 +690,7 @@ export default function Home() {
           </div>
 
           <div className="border-t border-white/20 pt-8 text-center text-white/60 text-sm">
-            <p>&copy; 2024 Nexava. All rights reserved.</p>
+            <p>&copy; PT.BSS Indonesia. All rights reserved.</p>
           </div>
         </div>
       </footer>
