@@ -173,7 +173,7 @@ export default function Home() {
             <a href="#about" className="text-foreground hover:text-primary transition">
               About Us
             </a>
-            <a href="/company-profile.html" className="text-foreground hover:text-primary transition">
+            <a href="#company-profile" className="text-foreground hover:text-primary transition">
               Company Profile
             </a>
             <a href="#services" className="text-foreground hover:text-primary transition">
@@ -215,7 +215,7 @@ export default function Home() {
               <a href="#about" className="text-foreground hover:text-primary">
                 About Us
               </a>
-              <a href="/company-profile.html" className="text-foreground hover:text-primary">
+              <a href="#company-profile" className="text-foreground hover:text-primary">
                 Company Profile
               </a>
               <a href="#services" className="text-foreground hover:text-primary">
@@ -335,7 +335,7 @@ export default function Home() {
                 ))}
               </div>
 
-              <a href="/company-profile.html" className="inline-flex bg-slate-600 hover:bg-slate-700 text-white px-8 py-3 font-medium transition items-center gap-2 decoration-transparent">
+              <a href="#company-profile" className="inline-flex bg-slate-600 hover:bg-slate-700 text-white px-8 py-3 font-medium transition items-center gap-2 decoration-transparent">
                 {content.about.buttonText}
                 <span>→</span>
               </a>
@@ -585,6 +585,25 @@ export default function Home() {
               </svg>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Flipbook Section */}
+      <section id="company-profile" className="py-20 bg-[#0f1c2e] border-b border-white/5 flex flex-col items-center justify-center overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 w-full text-center mb-10">
+          <h2 className="text-3xl md:text-5xl font-extrabold text-white tracking-tight mb-3">
+            Company Profile PT. BSS
+          </h2>
+          <p className="text-slate-400 text-lg max-w-2xl mx-auto">
+            Gunakan tombol navigasi di bawah atau seret sudut halaman untuk membalik halaman secara interaktif.
+          </p>
+        </div>
+        <div className="w-full max-w-[1200px] h-[80vh] min-h-[500px] max-h-[850px] px-4 flex items-center justify-center">
+          <iframe
+            src="/company-profile.html?embed=true"
+            className="w-full h-full border-none rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.5)] bg-slate-950/40"
+            title="PT. Buana Sejahtera Sentosa - Company Profile Flipbook"
+          />
         </div>
       </section>
 

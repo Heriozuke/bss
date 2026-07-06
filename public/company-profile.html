@@ -150,6 +150,15 @@ const PAGES = [
 ];
 
 document.addEventListener("DOMContentLoaded", function() {
+  if (window.location.search.includes("embed=true")) {
+    const backBtn = document.querySelector('a[style*="z-index: 100"]');
+    if (backBtn) backBtn.style.display = "none";
+    const brand = document.querySelector(".brand");
+    if (brand) brand.style.display = "none";
+    const hint = document.querySelector(".hint");
+    if (hint) hint.style.top = "20px";
+  }
+
   const pageFlip = new St.PageFlip(document.getElementById("book"), {
     width: 560,
     height: 792,
