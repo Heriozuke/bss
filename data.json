@@ -1,4 +1,5 @@
 {
+  "whatsapp": "082111005978",
   "topBanner": {
     "phone": "0267-8403865",
     "email": "contact@buanasejahterasentosa.co.id"
@@ -86,6 +87,36 @@
     "avatar": "/assets/image/1783265123259_WhatsApp_Image_2026-07-03_at_09.19.57.jpeg",
     "name": "Agung",
     "role": "Admin"
+  },
+  "blog": {
+    "tagline": "LATEST POSTS",
+    "title": "Articles & Blog News",
+    "list": [
+      {
+        "date": "05 Jul, 2026",
+        "title": "Pentingnya Pelatihan K3 bagi Tenaga Kerja Outsourcing Manufaktur",
+        "author": "admin",
+        "commentsCount": "2 comments",
+        "imageUrl": "/assets/image/blog-k3.png",
+        "link": "#blog"
+      },
+      {
+        "date": "02 Jul, 2026",
+        "title": "Strategi PT. BSS Menjamin Produktivitas Staf Kebersihan & OB",
+        "author": "admin",
+        "commentsCount": "5 comments",
+        "imageUrl": "/assets/image/blog-cleaning.png",
+        "link": "#blog"
+      },
+      {
+        "date": "30 Jun, 2026",
+        "title": "Meningkatkan Sistem Keamanan Aset Perusahaan dengan Satpam Profesional",
+        "author": "admin",
+        "commentsCount": "1 comment",
+        "imageUrl": "/assets/image/blog-security.png",
+        "link": "#blog"
+      }
+    ]
   },
   "site": {
     "name": "PT. BSS Indonesia",

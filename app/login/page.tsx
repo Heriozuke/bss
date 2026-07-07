@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { User, Lock, Eye, EyeOff, AlertCircle, ArrowLeft, LogIn } from 'lucide-react';
 import Image from 'next/image';
@@ -13,6 +13,18 @@ export default function LoginPage() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const [isShaking, setIsShaking] = useState(false);
+  const [logoUrl, setLogoUrl] = useState('/bss-logo.png');
+
+  useEffect(() => {
+    fetch('/api/content')
+      .then((res) => res.json())
+      .then((data) => {
+        if (data && data.site?.logo) {
+          setLogoUrl(data.site.logo);
+        }
+      })
+      .catch((err) => console.error('Error loading logo:', err));
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -67,7 +79,7 @@ export default function LoginPage() {
         <div className="flex flex-col items-center mb-8">
           <div className="relative w-16 h-12 mb-3">
             <Image 
-              src="/bss-logo.png" 
+              src={logoUrl} 
               alt="PT BSS Indonesia Logo" 
               fill
               className="object-contain"

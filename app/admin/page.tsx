@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { 
   LayoutDashboard, FileText, Image as ImageIcon, Settings, LogOut, Plus, Trash2, 
   Save, Upload, Play, CheckCircle2, Globe, Bell, Mail, Flag, Maximize2, 
-  User, Phone, MapPin, Clock, Search, HelpCircle, Check
+  User, Phone, MapPin, Clock, Search, HelpCircle, Check, MessageSquare
 } from 'lucide-react';
 import Image from 'next/image';
 
@@ -256,6 +256,11 @@ export default function AdminDashboard() {
           updated.profile = { ...updated.profile, avatar: data.url };
         } else if (key.startsWith('site.logo')) {
           updated.site = { ...updated.site, logo: data.url };
+        } else if (key.startsWith('blog.list.')) {
+          const idx = parseInt(key.split('.')[2], 10);
+          if (!isNaN(idx) && updated.blog?.list?.[idx]) {
+            updated.blog.list[idx].imageUrl = data.url;
+          }
         }
         setContent(updated);
         setToast({ type: 'success', message: 'Image uploaded successfully!' });
@@ -401,6 +406,17 @@ export default function AdminDashboard() {
             >
               <MapPin className="w-4 h-4" />
               <span>Contact, Footer & CTA</span>
+            </button>
+            <button 
+              onClick={() => setActiveTab('blog')}
+              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition ${
+                activeTab === 'blog' 
+                  ? 'bg-sky-50 text-[#3b82f6]' 
+                  : 'text-slate-600 hover:bg-slate-50'
+              }`}
+            >
+              <FileText className="w-4 h-4" />
+              <span>Articles & Blog News</span>
             </button>
             <button 
               onClick={() => setActiveTab('profile-settings')}
@@ -872,7 +888,7 @@ export default function AdminDashboard() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                   <div>
                     <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Support Email Address</label>
                     <div className="relative">
@@ -896,6 +912,20 @@ export default function AdminDashboard() {
                         className="w-full pl-9 pr-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#3b82f6] text-sm"
                       />
                       <Phone className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">WhatsApp Number (Floating Button)</label>
+                    <div className="relative">
+                      <input 
+                        type="text" 
+                        value={content.whatsapp || ''} 
+                        onChange={(e) => setContent({ ...content, whatsapp: e.target.value })}
+                        className="w-full pl-9 pr-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#3b82f6] text-sm"
+                        placeholder="e.g. 082111005978"
+                      />
+                      <MessageSquare className="w-4 h-4 text-emerald-500 absolute left-3 top-3" />
                     </div>
                   </div>
                 </div>
@@ -936,6 +966,142 @@ export default function AdminDashboard() {
                     onChange={(e) => setContent({ ...content, footer: { ...content.footer, description: e.target.value }})}
                     className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#3b82f6] text-sm leading-relaxed"
                   />
+                </div>
+              </div>
+            )}
+
+            {/* BLOG SECTION FORM */}
+            {activeTab === 'blog' && (
+              <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-6 max-w-4xl space-y-6">
+                <h2 className="text-lg font-bold text-slate-800 border-b border-slate-100 pb-3 flex items-center gap-2">
+                  <FileText className="w-5 h-5 text-sky-500" /> Articles & Blog News Settings
+                </h2>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div>
+                    <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Tagline (Uppercase)</label>
+                    <input 
+                      type="text" 
+                      value={content.blog?.tagline || ''} 
+                      onChange={(e) => setContent({ 
+                        ...content, 
+                        blog: { ...content.blog, tagline: e.target.value } 
+                      })}
+                      className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#3b82f6] text-sm"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Section Title</label>
+                    <input 
+                      type="text" 
+                      value={content.blog?.title || ''} 
+                      onChange={(e) => setContent({ 
+                        ...content, 
+                        blog: { ...content.blog, title: e.target.value } 
+                      })}
+                      className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#3b82f6] text-sm"
+                    />
+                  </div>
+                </div>
+
+                <div className="space-y-6 pt-4 border-t border-slate-100">
+                  <h3 className="font-bold text-slate-700 text-sm">Blog Posts (3 Articles)</h3>
+                  {content.blog?.list?.map((post: any, index: number) => (
+                    <div key={index} className="p-4 border border-slate-200 rounded-xl bg-slate-50/50 space-y-4">
+                      <div className="flex items-center justify-between border-b border-slate-100 pb-2">
+                        <span className="font-bold text-sm text-[#3b82f6]">Post #{index + 1}</span>
+                      </div>
+
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                          <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Post Title</label>
+                          <input 
+                            type="text" 
+                            value={post.title} 
+                            onChange={(e) => {
+                              const newList = [...content.blog.list];
+                              newList[index] = { ...post, title: e.target.value };
+                              setContent({ ...content, blog: { ...content.blog, list: newList }});
+                            }}
+                            className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#3b82f6] text-sm"
+                          />
+                        </div>
+
+                        <div>
+                          <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Post Date</label>
+                          <input 
+                            type="text" 
+                            value={post.date} 
+                            onChange={(e) => {
+                              const newList = [...content.blog.list];
+                              newList[index] = { ...post, date: e.target.value };
+                              setContent({ ...content, blog: { ...content.blog, list: newList }});
+                            }}
+                            className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#3b82f6] text-sm"
+                          />
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                          <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Author</label>
+                          <input 
+                            type="text" 
+                            value={post.author} 
+                            onChange={(e) => {
+                              const newList = [...content.blog.list];
+                              newList[index] = { ...post, author: e.target.value };
+                              setContent({ ...content, blog: { ...content.blog, list: newList }});
+                            }}
+                            className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#3b82f6] text-sm"
+                          />
+                        </div>
+
+                        <div>
+                          <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Comments Description</label>
+                          <input 
+                            type="text" 
+                            value={post.commentsCount} 
+                            onChange={(e) => {
+                              const newList = [...content.blog.list];
+                              newList[index] = { ...post, commentsCount: e.target.value };
+                              setContent({ ...content, blog: { ...content.blog, list: newList }});
+                            }}
+                            className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#3b82f6] text-sm"
+                          />
+                        </div>
+                      </div>
+
+                      {/* Post Image Upload */}
+                      <div>
+                        <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Article Image</label>
+                        <div className="flex items-center gap-4 p-3 border border-slate-200 border-dashed rounded-lg bg-white">
+                          <div className="relative w-20 h-16 rounded overflow-hidden bg-slate-100 border">
+                            {post.imageUrl && (
+                              <Image 
+                                src={post.imageUrl} 
+                                alt="Post preview" 
+                                fill 
+                                className="object-cover"
+                              />
+                            )}
+                          </div>
+                          <div>
+                            <label className="cursor-pointer bg-white border border-slate-200 hover:bg-slate-50 text-slate-600 font-semibold px-3 py-1.5 rounded text-xs transition flex items-center gap-1.5">
+                              <Upload className="w-3.5 h-3.5" /> Upload Image
+                              <input 
+                                type="file" 
+                                accept="image/*" 
+                                className="hidden" 
+                                onChange={(e) => e.target.files?.[0] && handleImageUpload(`blog.list.${index}`, e.target.files[0])} 
+                              />
+                            </label>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
                 </div>
               </div>
             )}
